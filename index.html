@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Data Cleaning Insights</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      background:
+        linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.9)),
+        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #d1d5db;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      margin: 10px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #2563eb, #7c3aed);
+      color: white;
+      box-shadow: 0 10px 25px rgba(59,130,246,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn-secondary:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .section {
+      padding: 90px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: #38bdf8;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 35px;
+      margin-bottom: 40px;
+      transition: 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .mini-card:hover {
+      background: rgba(59,130,246,0.2);
+      transform: scale(1.03);
+    }
+
+    .mini-card h3 {
+      margin: 15px 0;
+      color: #38bdf8;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .skill {
+      padding: 12px 20px;
+      border-radius: 40px;
+      background: linear-gradient(to right, #2563eb, #7c3aed);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .image-card {
+      overflow: hidden;
+      border-radius: 24px;
+      margin-top: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #020617;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Customer Data Cleaning & Insights Dashboard</h1>
+
+      <p>
+        A complete data analytics project using Python, Pandas, and MySQL.
+        This project focuses on customer personality analysis, data cleaning,
+        SQL-driven business insights, and identifying high-value customer segments.
+      </p>
+
+      <a href="https://github.com/tanvi2203/customer-data-cleaning-insights" class="btn btn-primary" target="_blank">
+        View GitHub Repository
+      </a>
+
+      <a href="#analysis" class="btn btn-secondary">
+        Explore Insights
+      </a>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <h2 class="section-title">Project Overview</h2>
+
+    <div class="glass-card">
+      <p style="line-height: 1.9; color: #d1d5db; font-size: 17px;">
+        This project demonstrates a complete customer data analysis workflow.
+        The dataset was cleaned and transformed using Python and Pandas,
+        followed by SQL-based analysis to generate meaningful customer insights.
+        The project helps businesses identify spending patterns,
+        customer segments, and top-value customers.
+      </p>
+
+      <div class="skills">
+        <div class="skill">Python</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">Data Cleaning</div>
+        <div class="skill">SQL Queries</div>
+        <div class="skill">Data Visualization</div>
+        <div class="skill">Customer Segmentation</div>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="mini-card">
+        <h3>Data Cleaning</h3>
+        <p>Handled missing values, formatting issues, and prepared structured datasets.</p>
+      </div>
+
+      <div class="mini-card">
+        <h3>SQL Analysis</h3>
+        <p>Executed SQL queries to extract business insights and trends.</p>
+      </div>
+
+      <div class="mini-card">
+        <h3>Customer Insights</h3>
+        <p>Identified customer behavior and top-performing customer groups.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="analysis">
+    <h2 class="section-title">Education Insights</h2>
+
+    <div class="glass-card">
+      <p style="line-height: 1.8; color: #d1d5db;">
+        Analysis of customer purchasing behavior based on educational background.
+        This insight helps understand how education level impacts spending patterns.
+      </p>
+
+      <div class="image-card">
+        <img src="query1_education.png" alt="Education Insights">
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <h2 class="section-title">Household Analysis</h2>
+
+    <div class="glass-card">
+      <p style="line-height: 1.8; color: #d1d5db;">
+        Household-based customer segmentation and analysis to identify trends in family spending and purchasing behavior.
+      </p>
+
+      <div class="image-card">
+        <img src="query2_household.png" alt="Household Analysis">
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <h2 class="section-title">High Value Customers</h2>
+
+    <div class="glass-card">
+      <p style="line-height: 1.8; color: #d1d5db;">
+        Identification of top customers based on income and purchasing patterns.
+        This helps businesses focus on premium customer retention strategies.
+      </p>
+
+      <div class="image-card">
+        <img src="query3_highvalue.png" alt="High Value Customers">
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <p>
+      Designed & Developed by Tanvi Dudhgaonkar | Customer Data Cleaning Insights Project
+    </p>
+  </footer>
+
+</body>
+</html>
+
